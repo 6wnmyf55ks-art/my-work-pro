@@ -1,0 +1,17 @@
+{
+  "name": "MY WORK PRO",
+  "short_name": "MY WORK PRO",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#061329",
+  "theme_color": "#07152d",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
