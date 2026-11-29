@@ -1,117 +1,14 @@
 <!doctype html>
 <html lang="th">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07152d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="MY WORK PRO">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon.svg">
-<link rel="stylesheet" href="style.css">
-<title>MY WORK PRO</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#071326"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>MY WORK PRO</title>
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"><link rel="apple-touch-icon" href="icon.svg">
 </head>
 <body>
-<header class="top">
-  <div class="brand"><div class="logo">◷</div><div><b>MY WORK <span>PRO</span></b><small>Work Smart • Earn More</small></div></div>
-  <button class="iconbtn" id="settingsShortcut" aria-label="ตั้งค่า">⚙</button>
-</header>
-<main>
-<section class="hero card">
-  <div class="herohead"><div><small id="todayDate">วันนี้</small><h1 id="clock">--:--:--</h1><span class="online"><i></i><span id="statusText">พร้อมเริ่มงาน</span></span></div><div class="progress"><strong id="progressPct">0%</strong></div></div>
-  <div class="actions"><button class="checkin" id="checkIn">↘ เช็คอิน</button><button class="checkout" id="checkOut">↗ เช็คเอาต์</button></div>
-  <div class="minirow"><div><small>เวลาเข้างานตามตาราง</small><b id="scheduleLabel">08:00–17:00</b></div><div><small>เช็คอินจริง</small><b id="actualIn">ยังไม่เช็คอิน</b></div></div>
-</section>
-<section class="stats">
-  <div class="card stat"><small>ชั่วโมงวันนี้</small><b id="hoursToday">0 ชม.</b></div>
-  <div class="card stat"><small>รายได้วันนี้</small><b id="incomeToday">฿0.00</b></div>
-  <div class="card stat"><small>รายได้เดือนนี้</small><b id="incomeMonth">฿0.00</b></div>
-</section>
-<section class="card">
-  <div class="sectiontitle"><h2>บันทึกการทำงาน</h2><button class="link" data-tab="records">ดูทั้งหมด ›</button></div>
-  <div id="recentRecords" class="recordlist"><p class="muted">ยังไม่มีรายการ เริ่มเช็คอินเพื่อบันทึกเวลาทำงาน</p></div>
-</section>
-<section class="card">
-  <div class="sectiontitle"><h2>เมนูหลัก</h2></div>
-  <div class="menu">
-    <button data-tab="records"><span>🕒</span>บันทึกเวลา</button>
-    <button data-tab="calendar"><span>🗓️</span>ปฏิทิน</button>
-    <button data-tab="leave"><span>🌿</span>วันลา</button>
-    <button data-tab="overtime"><span>⏱️</span>OT</button>
-    <button data-tab="reports"><span>📊</span>รายงาน</button>
-    <button data-tab="settings"><span>⚙️</span>ตั้งค่า</button>
-  </div>
-</section>
-<section class="view card hidden" id="recordsView">
- <div class="sectiontitle"><h2>บันทึกเวลา</h2><button class="primary small" id="addRecord">＋ เพิ่มเวลาเอง</button></div>
- <div id="allRecords" class="recordlist"></div>
-</section>
-<section class="view card hidden" id="calendarView"><h2>ปฏิทินการทำงาน</h2><p class="muted">รายการทำงาน วันลา และวันหยุดจะแสดงในส่วนนี้</p><div id="calendarSummary"></div></section>
-<section class="view card hidden" id="leaveView">
- <div class="sectiontitle"><h2>บันทึกวันลา / วันหยุด</h2><button class="primary small" id="addLeave">＋ เพิ่มรายการ</button></div>
- <div id="leaveList"></div>
-</section>
-<section class="view card hidden" id="overtimeView">
- <div class="sectiontitle"><h2>ประเภท OT</h2><button class="primary small" id="addOT">＋ เพิ่ม OT</button></div>
- <div id="otList"></div>
- <p class="muted">ตัวคูณเป็นค่าตัวอย่างสำหรับตั้งค่าเอง ควรตรวจสอบอัตราที่ใช้จริงตามข้อตกลงการจ้างงานและกฎหมายที่เกี่ยวข้อง</p>
-</section>
-<section class="view card hidden" id="reportsView"><h2>รายงานรายได้</h2><div class="reportgrid"><div><small>รายได้เดือนนี้</small><b id="reportMonth">฿0.00</b></div><div><small>จำนวนวันทำงาน</small><b id="workDays">0 วัน</b></div><div><small>เวลาทำงานสะสม</small><b id="totalHours">0 ชม.</b></div></div><button class="secondary full" id="exportCSV">ส่งออก CSV</button></section>
-<section class="view card hidden" id="settingsView">
- <h2>ตั้งค่าการทำงาน</h2>
- <label>เวลาเริ่มงานตามตาราง<input id="startTime" type="time" value="08:00"></label>
- <label>เวลาเลิกงานตามตาราง<input id="endTime" type="time" value="17:00"></label>
- <label>เวลาพัก (นาที)<input id="breakMinutes" type="number" min="0" value="60"></label>
- <label>ค่าแรงต่อชั่วโมง (บาท)<input id="hourlyRate" type="number" min="0" step="0.01" value="60"></label>
- <label>เวลาอนุโลมมาสาย (นาที)<input id="graceMinutes" type="number" min="0" value="0"></label>
- <label>กฎหักค่าแรงเมื่อมาสาย<select id="lateRule"><option value="none">ไม่หักค่าแรง</option><option value="minute">หักตามนาทีที่สายเกินเวลาอนุโลม</option><option value="fixed">หักจำนวนเงินคงที่</option></select></label>
- <label id="fixedDeductWrap" class="hidden">จำนวนเงินที่หัก (บาท)<input id="fixedDeduct" type="number" min="0" value="0"></label>
- <div class="toggleline"><label for="lateEnabled">เปิดระบบตรวจสอบมาสาย</label><input id="lateEnabled" type="checkbox" checked></div>
- <button class="primary full" id="saveSettings">บันทึกการตั้งค่า</button>
- <hr><h3>ข้อมูลและความเป็นส่วนตัว</h3>
- <p class="muted">รุ่นเริ่มต้นนี้เก็บข้อมูลไว้ในเบราว์เซอร์บน iPhone เครื่องนี้ก่อน ยังไม่เชื่อม Cloud จนกว่าจะตั้งค่า Supabase ในขั้นตอนถัดไป</p>
- <button class="secondary full" id="backupJSON">สำรองข้อมูล JSON</button>
- <label class="filelabel">นำเข้าข้อมูลสำรอง<input id="importJSON" type="file" accept="application/json"></label>
- <button class="danger full" id="clearData">ลบข้อมูลทั้งหมด</button>
-</section>
-</main>
-<nav class="bottom">
- <button class="active" data-home="true"><span>⌂</span>หน้าหลัก</button>
- <button data-tab="calendar"><span>▦</span>ปฏิทิน</button>
- <button data-tab="records"><span>◷</span>บันทึก</button>
- <button data-tab="reports"><span>▥</span>รายงาน</button>
- <button data-tab="settings"><span>⚙</span>ตั้งค่า</button>
-</nav>
-<dialog id="recordDialog">
-<form method="dialog" id="recordForm">
- <div class="sectiontitle"><h2 id="recordDialogTitle">เพิ่มรายการทำงาน</h2><button class="iconbtn" value="cancel">✕</button></div>
- <input type="hidden" id="recordId">
- <label>วันที่<input id="recordDate" type="date" required></label>
- <label>เวลาเข้างาน<input id="recordIn" type="time" required></label>
- <label>เวลาออกงาน<input id="recordOut" type="time"></label>
- <label>เวลาพัก (นาที)<input id="recordBreak" type="number" min="0" value="60"></label>
- <label>หมายเหตุ<input id="recordNote" type="text" placeholder="รายละเอียดเพิ่มเติม"></label>
- <div class="dialogactions"><button class="secondary" value="cancel">ยกเลิก</button><button class="primary" id="saveRecord" value="default">บันทึก</button></div>
-</form>
-</dialog>
-<dialog id="leaveDialog">
-<form method="dialog" id="leaveForm">
- <div class="sectiontitle"><h2>เพิ่มวันลา / วันหยุด</h2><button class="iconbtn" value="cancel">✕</button></div>
- <label>ประเภท<select id="leaveType"><option>ลาป่วย</option><option>ลากิจ</option><option>ลาพักร้อน</option><option>หยุดงาน</option><option>วันหยุดนักขัตฤกษ์</option><option>ลาไม่รับค่าจ้าง</option><option>วันหยุดพิเศษ</option></select></label>
- <label>วันที่เริ่ม<input id="leaveStart" type="date" required></label><label>วันที่สิ้นสุด<input id="leaveEnd" type="date" required></label>
- <label>หมายเหตุ<input id="leaveNote"></label>
- <div class="dialogactions"><button class="secondary" value="cancel">ยกเลิก</button><button class="primary" id="saveLeave" value="default">บันทึก</button></div>
-</form>
-</dialog>
-<dialog id="otDialog">
-<form method="dialog" id="otForm">
- <div class="sectiontitle"><h2>เพิ่มประเภท OT</h2><button class="iconbtn" value="cancel">✕</button></div>
- <label>ชื่อประเภท<input id="otName" required placeholder="เช่น OT วันหยุด"></label>
- <label>ตัวคูณค่าแรง<input id="otRate" type="number" min="0" step="0.1" value="1.5" required></label>
- <div class="dialogactions"><button class="secondary" value="cancel">ยกเลิก</button><button class="primary" id="saveOT" value="default">บันทึก</button></div>
-</form>
-</dialog>
-<script src="app.js"></script>
-</body>
-</html>
+<div class="app-shell">
+<header class="topbar"><button class="icon-btn" id="menuBtn" aria-label="เปิดเมนู">☰</button><div class="brand"><div class="brand-mark">✓</div><div><b>MY WORK PRO</b><small>WORK SMART • EARN MORE</small></div></div><button class="avatar" id="profileBtn">N</button></header>
+<main id="view" class="view"></main>
+<nav class="bottom-nav"><button data-page="home" class="active"><span>⌂</span>หน้าหลัก</button><button data-page="calendar"><span>▦</span>ปฏิทิน</button><button data-page="records"><span>◷</span>บันทึก</button><button data-page="reports"><span>▥</span>รายงาน</button></nav>
+</div>
+<div class="scrim" id="scrim"></div><aside class="drawer" id="drawer"><div class="drawer-head"><div class="brand-mark big">✓</div><div><b>MY WORK PRO</b><small>PERSONAL WORKSPACE</small></div><button class="close" id="closeDrawer">×</button></div><div class="user-card"><div class="avatar large">N</div><div><b>พื้นที่ทำงานของฉัน</b><small>บัญชีส่วนตัว</small></div><span class="online-dot"></span></div><p class="nav-label">WORKSPACE</p><button class="drawer-link selected" data-page="home">⌂ <span>หน้าหลัก</span><i>›</i></button><button class="drawer-link" data-page="calendar">▦ <span>ปฏิทินการทำงาน</span><i>›</i></button><button class="drawer-link" data-page="records">◷ <span>ประวัติการทำงาน</span><i>›</i></button><button class="drawer-link" data-page="leave">☷ <span>วันลาและวันหยุด</span><i>›</i></button><button class="drawer-link" data-page="pay">฿ <span>รายได้และค่าแรง</span><i>›</i></button><button class="drawer-link" data-page="overtime">＋ <span>จัดการ OT</span><i>›</i></button><button class="drawer-link" data-page="reports">▥ <span>สถิติและรายงาน</span><i>›</i></button><p class="nav-label">PREFERENCES</p><button class="drawer-link" data-page="settings">⚙ <span>ตั้งค่าการทำงาน</span><i>›</i></button><button class="drawer-link" data-page="backup">☁ <span>สำรองและกู้คืนข้อมูล</span><i>›</i></button><div class="drawer-foot">MY WORK PRO <span>VERSION 2.0 • PREVIEW</span></div></aside>
+<script src="app.js"></script></body></html>
